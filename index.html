@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attila visszaszámlálója</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  font-size: 35px;
+}
+
+#timer {
+  font-size: 60px;
+  font-weight: bold;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+  <h1>🔥 ATTILA WEBOLDALA 🔥</h1>
+  <h2>Visszaszámláló</h2>
+  <div id="timer">10:00:00</div>
+</div>
+
+<script>
+let ido = 10 * 60 * 60;
+
+setInterval(function() {
+  let ora = Math.floor(ido / 3600);
+  let perc = Math.floor((ido % 3600) / 60);
+  let mp = ido % 60;
+
+  document.getElementById("timer").textContent =
+    String(ora).padStart(2, "0") + ":" +
+    String(perc).padStart(2, "0") + ":" +
+    String(mp).padStart(2, "0");
+
+  if (ido > 0) {
+    ido--;
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
